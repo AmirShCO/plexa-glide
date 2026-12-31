@@ -1948,6 +1948,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "glide-setup"
+version = "0.1.0-beta"
+dependencies = [
+ "embed-resource",
+ "gpui",
+ "windows",
+ "windows-registry 0.5.3",
+]
+
+[[package]]
 name = "glide-simulator"
 version = "0.1.0-beta"
 dependencies = [

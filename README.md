@@ -2,7 +2,8 @@
 <h1 align="center">Plexa Glide</h1>
 <p align="center"><strong>Mouse jump detection and cursor protection for Windows 11</strong></p>
 <p align="center">
-  <a href="https://github.com/AmirShCO/plexa-glide/releases/download/v0.1.0-beta/Plexa-Glide-v0.1.0-beta-win-x64.zip"><strong>Download for Windows x64</strong></a> ·
+  <a href="https://github.com/AmirShCO/plexa-glide/releases/download/v0.1.0-beta/Plexa.Glide.Setup.exe"><strong>Download Windows x64 Setup</strong></a> ·
+  <a href="https://github.com/AmirShCO/plexa-glide/releases/download/v0.1.0-beta/Plexa-Glide-v0.1.0-beta-win-x64.zip">Portable ZIP</a> ·
   <a href="https://github.com/AmirShCO/plexa-glide/releases/tag/v0.1.0-beta">Release notes &amp; checksum</a> ·
   <a href="#troubleshooting">Troubleshooting</a>
 </p>
@@ -13,9 +14,30 @@ Does your mouse cursor suddenly jump to a corner, skip a few pixels while you ai
 
 ## Get started
 
-1. Extract the **Windows x64 ZIP** and open **Plexa.Glide.exe**. No installer or administrator access is normally required. This beta is unsigned.
-2. Start with **Adaptive** in **Monitor Only**. Try the movement that usually causes the jump. Check **Event History** to see what the detector flagged. In this mode every movement passes through.
-3. Choose **Enable protection** on Overview to let Plexa Glide suppress suspicious movement. Try a few deliberate flicks and normal monitor crossings before leaving it on.
+Choose either package for Windows 11 x64. Both contain the same application and share your saved profiles. Administrator access is normally unnecessary.
+
+| Package | How to run it |
+| --- | --- |
+| [Windows Setup](https://github.com/AmirShCO/plexa-glide/releases/download/v0.1.0-beta/Plexa.Glide.Setup.exe) | Exit any running copy from the tray, open **Plexa.Glide.Setup.exe** and choose **Install**. Setup adds a Start menu entry and an optional desktop shortcut for your account. |
+| [Portable ZIP](https://github.com/AmirShCO/plexa-glide/releases/download/v0.1.0-beta/Plexa-Glide-v0.1.0-beta-win-x64.zip) | Extract the archive and run **Plexa.Glide.exe** from the folder of your choice. |
+
+**Beta signing notice.** Setup has a timestamped, self-signed Authenticode signature. Windows does not automatically trust this publisher and may show a warning. The application inside both packages is unsigned. Compare the download's SHA-256 hash with [SHA256SUMS.txt](https://github.com/AmirShCO/plexa-glide/releases/download/v0.1.0-beta/SHA256SUMS.txt) before running it.
+
+<details>
+<summary>Preview Setup, switch from portable or uninstall</summary>
+
+![Plexa Glide Setup showing the per-user installation folder and optional desktop shortcut](docs/screenshots/setup.png)
+
+Setup installs to `%LOCALAPPDATA%\Programs\Plexa Glide`. If your portable copy launches at sign-in, choose **Settings → Startup & Background → Use this executable at sign-in** in the installed app.
+
+Run Setup again to reinstall. To uninstall, exit from the tray and use **Windows Settings → Apps → Installed apps → Plexa Glide**. Your settings and profiles stay on the computer.
+
+</details>
+
+### First run
+
+1. Start with **Adaptive** in **Monitor Only**. Try the movement that usually causes the jump. Check **Event History** to see what the detector flagged. In this mode every movement passes through.
+2. Choose **Enable protection** on Overview to let Plexa Glide suppress suspicious movement. Try a few deliberate flicks and normal monitor crossings before leaving it on.
 
 **Press Ctrl + Alt + Shift + G to disable protection immediately.** Use Ctrl + Alt + G to toggle protection or Ctrl + Alt + M to return to Monitor Only. Closing the window hides it when the tray icon is available. To quit, choose Exit from the tray.
 

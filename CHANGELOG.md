@@ -4,6 +4,8 @@
 
 First public beta for Windows 11 x64.
 
+The release now includes a per-user Windows installer alongside the original portable ZIP. Setup provides Start menu integration, an optional desktop shortcut, reinstallation and removal through Windows Settings.
+
 - Detect sudden cursor teleports, corner jumps, cross-monitor anomalies and small sideways tracking errors.
 - Preview detections in Monitor Only or enable desktop protection with a separate emergency shortcut.
 - Inspect Raw Input reports by device, compare live movement graphs and export event details to CSV.

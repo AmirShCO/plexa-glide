@@ -1,0 +1,27 @@
+1 24 "setup.manifest"
+101 ICON "../../assets/icons/glide.ico"
+
+1 VERSIONINFO
+ FILEVERSION 0,1,0,0
+ PRODUCTVERSION 0,1,0,0
+ FILEOS 0x40004
+ FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Plexa"
+      VALUE "FileDescription", "Plexa Glide Setup"
+      VALUE "FileVersion", "0.1.0-beta"
+      VALUE "InternalName", "Plexa.Glide.Setup"
+      VALUE "OriginalFilename", "Plexa.Glide.Setup.exe"
+      VALUE "ProductName", "Plexa Glide Setup"
+      VALUE "ProductVersion", "0.1.0-beta"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

@@ -35,6 +35,8 @@ $entry = $metadata.packages | Where-Object { $_.name -eq 'plexa-glide' } | Selec
 $pending = [Collections.Generic.Queue[string]]::new()
 $visited = [Collections.Generic.HashSet[string]]::new()
 $pending.Enqueue($entry.id)
+$installer = $metadata.packages | Where-Object { $_.name -eq 'glide-setup' } | Select-Object -First 1
+$pending.Enqueue($installer.id)
 $licenses = Join-Path $staging 'licenses'
 New-Item -Path $licenses -ItemType Directory -Force | Out-Null
 $index = [Collections.Generic.List[string]]::new()
@@ -77,3 +79,23 @@ Get-ChildItem -LiteralPath $staging -Recurse -Force | ForEach-Object {
 $archive = Join-Path $dist "Plexa-Glide-v0.1.0-beta-win-x64.zip"
 Compress-Archive -Path (Join-Path $staging '*') -DestinationPath $archive -Force
 Get-FileHash -LiteralPath $archive -Algorithm SHA256
+
+# Build a single offline installer after the portable payload is complete.
+$notices = [Text.StringBuilder]::new()
+[void]$notices.AppendLine([IO.File]::ReadAllText((Join-Path $staging 'THIRD-PARTY-NOTICES.md')))
+Get-ChildItem -LiteralPath $licenses -Recurse -File | Sort-Object FullName | ForEach-Object {
+    [void]$notices.AppendLine($_.FullName.Substring($licenses.Length + 1))
+    [void]$notices.AppendLine([IO.File]::ReadAllText($_.FullName))
+}
+[IO.File]::WriteAllText((Join-Path $dist 'Notices.txt'),$notices.ToString())
+$previous = $env:GLIDE_SETUP_PAYLOAD
+try {
+    $env:GLIDE_SETUP_PAYLOAD = $dist
+    cargo build --locked --release --manifest-path $manifest -p glide-setup --target $Target
+    if ($LASTEXITCODE -ne 0) { throw 'Setup build failed.' }
+    $source = Join-Path $metadata.target_directory "$Target\release\glide-setup.exe"
+    Copy-Item -LiteralPath $source -Destination (Join-Path $dist 'Plexa.Glide.Setup.exe') -Force
+    & (Join-Path $PSScriptRoot 'test-setup.ps1') -OutputDirectory $dist
+} finally {
+    $env:GLIDE_SETUP_PAYLOAD = $previous
+}

@@ -18,7 +18,7 @@ try {
             if ($compiler) { $env:GPUI_FXC_PATH = $compiler }
         }
     }
-    cargo build --locked --workspace --release --target $Target
+    cargo build --locked --workspace --exclude glide-setup --release --target $Target
     if ($LASTEXITCODE -ne 0) { throw "Cargo build failed ($LASTEXITCODE)." }
     $metadata = cargo metadata --locked --format-version 1 --no-deps | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0) { throw 'Could not locate the Cargo target directory.' }
