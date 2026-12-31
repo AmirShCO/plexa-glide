@@ -1,0 +1,35 @@
+name: Mouse jump or false positive
+description: Report a missed cursor jump or a normal movement that was blocked.
+title: "[Tracking] "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Remove usernames, serial numbers and personal details from any attachments.
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: What happened?
+      options:
+        - A jump was missing from Event History
+        - A jump was detected but passed through
+        - An intentional movement was blocked
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Environment
+      description: Include Plexa Glide version, Windows build, mouse model, polling rate, display layout, mode and profile if known.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What were you doing when it happened?
+      description: Describe the expected and actual movement. Mention whether it happens on the desktop or only in a particular app.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Diagnostics
+      description: Include the Event History reason, Raw Input status and any changes in passed-through or dropped telemetry counters.

@@ -1,0 +1,15 @@
+[package]
+name = "glide-engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+glide-core.workspace = true
+serde.workspace = true
+nalgebra = { version = "0.34", default-features = false, features = ["std"] }
+arrayvec = "0.7"
+thiserror = "2"
+
+[dev-dependencies]
+proptest = "1"

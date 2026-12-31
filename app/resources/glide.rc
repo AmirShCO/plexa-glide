@@ -1,0 +1,32 @@
+1 24 "resources/glide.manifest"
+101 ICON "../assets/icons/glide.ico"
+102 ICON "../assets/icons/protect.ico"
+103 ICON "../assets/icons/monitor.ico"
+104 ICON "../assets/icons/off.ico"
+105 ICON "../assets/icons/calibrate.ico"
+106 ICON "../assets/icons/error.ico"
+
+1 VERSIONINFO
+ FILEVERSION 0,1,0,0
+ PRODUCTVERSION 0,1,0,0
+ FILEOS 0x40004
+ FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Plexa"
+      VALUE "FileDescription", "Plexa Glide"
+      VALUE "FileVersion", "0.1.0-beta"
+      VALUE "InternalName", "Plexa.Glide"
+      VALUE "OriginalFilename", "Plexa.Glide.exe"
+      VALUE "ProductName", "Plexa Glide"
+      VALUE "ProductVersion", "0.1.0-beta"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

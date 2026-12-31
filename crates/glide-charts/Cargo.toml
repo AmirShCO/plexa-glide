@@ -1,0 +1,8 @@
+[package]
+name = "glide-charts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+glide-engine.workspace = true

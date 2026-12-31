@@ -1,0 +1,13 @@
+[package]
+name = "glide-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+gpui = { version = "=0.2.2", default-features = false }
+raw-window-handle = "0.6"
+glide-charts.workspace = true
+glide-engine.workspace = true
+glide-settings.workspace = true
+glide-windows.workspace = true

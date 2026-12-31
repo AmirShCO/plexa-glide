@@ -1,0 +1,22 @@
+[package]
+name = "glide-simulator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+glide-engine.workspace = true
+glide-core.workspace = true
+
+[dev-dependencies]
+allocation-counter = "=0.8.1"
+criterion = { version = "0.8", default-features = false }
+
+[[test]]
+name = "replay"
+path = "../../tests/integration/replay.rs"
+
+[[bench]]
+name = "detector"
+path = "../../benches/detector.rs"
+harness = false
